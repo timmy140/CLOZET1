@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLOZET | The Future of Your Wardrobe Is Here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #161616;
+      --bg-darker: #111111;
+      --bg-cream: #F4F1EA;
+      --bg-card: #FFFFFF;
+      --gold: #D4B584;
+      --gold-hover: #DFC396;
+      --text-light: #F7F5F0;
+      --text-muted-light: #B8B3A8;
+      --text-dark: #1E1E1E;
+      --text-muted-dark: #5A5751;
+      --border-gold: rgba(212, 181, 132, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Brand Wordmark */
+    .brand-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-star {
+      width: 46px;
+      height: 26px;
+      margin-bottom: 2px;
+    }
+
+    .brand-wordmark {
+      font-family: 'Cinzel', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(22, 22, 22, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 181, 132, 0.14);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #161616;
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1.8rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(212, 181, 132, 0.25);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 5rem;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 500px;
+    }
+
+    .hero-divider {
+      width: 52px;
+      height: 1px;
+      background-color: var(--gold);
+      margin: 1.75rem 0;
+      opacity: 0.7;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.4rem;
+      color: #FFFFFF;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero p {
+      color: var(--text-muted-light);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      margin-bottom: 2.2rem;
+      max-width: 410px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      background: transparent;
+      border-radius: 999px;
+      padding: 0.78rem 1.6rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 181, 132, 0.1);
+      border-color: var(--gold);
+    }
+
+    /* Interactive Smart Closet Showcase */
+    .closet-showcase {
+      position: relative;
+      background: linear-gradient(145deg, #24211D 0%, #141312 100%);
+      border: 1px solid rgba(212, 181, 132, 0.25);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.25rem;
+      min-height: 440px;
+    }
+
+    .closet-cabinet {
+      background: linear-gradient(180deg, #2C2722 0%, #1B1815 100%);
+      border-radius: 16px;
+      padding: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .led-strip {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, #FFE4B5, transparent);
+      box-shadow: 0 4px 18px rgba(255, 224, 170, 0.75);
+      border-radius: 99px;
+      margin-bottom: 0.85rem;
+    }
+
+    .shelf-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      opacity: 0.85;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .garment-rack {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.45rem;
+      padding: 0.75rem 0.5rem;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 12px;
+      border-top: 2px solid rgba(212, 181, 132, 0.4);
+    }
+
+    .hanger-item {
+      flex: 1;
+      height: 110px;
+      border-radius: 8px 8px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+
+    .hanger-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .hanger-item.active-garment {
+      outline: 2px solid var(--gold);
+      box-shadow: 0 0 18px rgba(212, 181, 132, 0.4);
+    }
+
+    .cabinet-island {
+      background: linear-gradient(180deg, #332E29 0%, #1F1C19 100%);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      border-top: 1px solid rgba(212, 181, 132, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+    }
+
+    .sensor-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6EE7B7;
+      box-shadow: 0 0 8px #6EE7B7;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* Smart Mirror Panel */
+    .smart-mirror {
+      background: linear-gradient(165deg, #1E2024 0%, #101113 100%);
+      border: 2px solid rgba(212, 181, 132, 0.45);
+      border-radius: 16px;
+      padding: 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.04);
+    }
+
+    .mirror-header {
+      text-align: center;
+    }
+
+    .mirror-greeting {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .mirror-sub {
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .mirror-weather {
+      margin: 0.65rem auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      color: #E5E7EB;
+    }
+
+    .mirror-outfit-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 181, 132, 0.22);
+      border-radius: 12px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .mirror-outfit-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .mirror-outfit-desc {
+      font-size: 0.73rem;
+      color: #D1D5DB;
+      min-height: 34px;
+    }
+
+    .mirror-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .mirror-thumb-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0.45rem 0.25rem;
+      color: #F3F4F6;
+      font-size: 0.68rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mirror-thumb-btn.active,
+    .mirror-thumb-btn:hover {
+      border-color: var(--gold);
+      background: rgba(212, 181, 132, 0.16);
+      color: var(--gold);
+    }
+
+    /* Cream Features Section */
+    .features-section {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      padding: 5.5rem 2rem;
+    }
+
+    .features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.75rem 2.25rem;
+    }
+
+    .feature-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .feature-icon-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 1.5px solid #8C6D46;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+      background: rgba(212, 181, 132, 0.1);
+      color: #6B502E;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.6rem;
+      color: #161616;
+    }
+
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted-dark);
+      line-height: 1.6;
+    }
+
+    /* Interactive iPhone App Mockup */
+    .phone-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .iphone-frame {
+      width: 296px;
+      background: #141414;
+      border-radius: 42px;
+      padding: 12px;
+      box-shadow: 0 25px 50px rgba(22, 22, 22, 0.24), 0 0 0 2px #333;
+    }
+
+    .iphone-screen {
+      background: #FFFFFF;
+      border-radius: 32px;
+      overflow: hidden;
+      color: #161616;
+      display: flex;
+      flex-direction: column;
+      height: 550px;
+    }
+
+    .iphone-notch {
+      width: 120px;
+      height: 20px;
+      background: #141414;
+      border-radius: 0 0 14px 14px;
+      margin: 0 auto;
+    }
+
+    .app-topbar {
+      padding: 0.65rem 1rem 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .app-tabs {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.35rem 0.85rem 0.75rem;
+      overflow-x: auto;
+      border-bottom: 1px solid #F0EDE6;
+    }
+
+    .app-tab {
+      border: none;
+      background: transparent;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #6B675E;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .app-tab.active {
+      background: #161616;
+      color: #FFFFFF;
+    }
+
+    .app-grid {
+      padding: 0.8rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      flex: 1;
+      overflow-y: auto;
+      background: #FAF9F6;
+    }
+
+    .app-item-card {
+      background: #FFFFFF;
+      border: 1px solid #ECE8DF;
+      border-radius: 14px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .app-item-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .app-item-swatch {
+      width: 100%;
+      height: 78px;
+      border-radius: 10px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .app-item-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #161616;
+    }
+
+    .app-item-meta {
+      font-size: 0.64rem;
+      color: #78746A;
+      margin-top: 2px;
+    }
+
+    .app-sync-bar {
+      padding: 0.65rem 0.9rem;
+      background: #161616;
+      color: var(--gold);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-sync-btn {
+      background: var(--gold);
+      color: #161616;
+      border: none;
+      border-radius: 99px;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Footer CTA & Pillars */
+    footer {
+      background-color: var(--bg-darker);
+      padding: 4.5rem 2rem 3.5rem;
+      border-top: 1px solid rgba(212, 181, 132, 0.15);
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-tagline-line {
+      width: 56px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 1rem;
+      opacity: 0.75;
+    }
+
+    .footer-headline {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.4;
+      color: #FFFFFF;
+    }
+
+    .footer-headline span {
+      display: block;
+      color: var(--text-muted-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      padding-top: 2.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+    }
+
+    .pillar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--text-light);
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      padding-right: 2.5rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .pillar-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .footer-brand-note {
+      text-align: right;
+    }
+
+    .footer-brand-note strong {
+      display: block;
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      color: var(--text-light);
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-brand-note span {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #1C1B19;
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      color: var(--text-light);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--text-muted-light);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-card h2 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.05em;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #121211;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .features-container {
+        grid-template-columns: 1fr;
+      }
+
+      .closet-showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .footer-brand-note {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-item {
+        border-right: none;
+        padding-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-lockup" aria-label="CLOZET Home">
+        <svg class="brand-star" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="18" rx="18" ry="8" stroke="#D4B584" stroke-width="1.2" opacity="0.75"/>
+          <path d="M32 2C32 12.5 34.5 16 48 18C34.5 20 32 23.5 32 34C32 23.5 29.5 20 16 18C29.5 16 32 12.5 32 2Z" stroke="#D4B584" stroke-width="1.3" fill="rgba(212,181,132,0.12)"/>
+        </svg>
+        <span class="brand-wordmark">CLOZET</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#app-preview">My Closet App</a>
+        <a href="#pillars">Sustainability</a>
+      </nav>
+      <button class="btn-gold" onclick="openModal()">Upgrade Your Space</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="brand-lockup" style="align-items: flex-start;">
+        <svg class="brand-star" style="margin-left: 48px;" viewBox="0 0 64 36" fill="none">
+          <ellipse cx="32" cy="18" rx="18" ry="8" stroke="#D4B584" stroke-width="1.2" opacity="0.75"/>
+          <path d="M32 2C32 12.5 34.5 16 48 18C34.5 20 32 23.5 32 34C32 23.5 29.5 20 16 18C29.5 16 32 12.5 32 2Z" stroke="#D4B584" stroke-width="1.3" fill="rgba(212,181,132,0.12)"/>
+        </svg>
+        <span class="brand-wordmark" style="font-size: 2.75rem;">CLOZET</span>
+      </div>
+
+      <div class="hero-divider"></div>
+
+      <h1>
+        The Future
+        of Your Wardrobe
+        <span>Is Here</span>
+      </h1>
+
+      <p>
+        A smart closet that understands your style, saves you time, and keeps your wardrobe organized — effortlessly.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="openModal()">Upgrade Your Space</button>
+        <a href="#app-preview" class="btn-outline">Explore App</a>
+      </div>
+    </div>
+
+    <!-- Interactive Smart Closet & Mirror -->
+    <div class="closet-showcase" aria-label="Interactive CLOZET Smart Wardrobe">
+      <div class="closet-cabinet">
+        <div>
+          <div class="led-strip"></div>
+          <div class="shelf-label">
+            <span>Zone A • Tailored</span>
+            <span>Auto-Lit</span>
+          </div>
+          <div class="garment-rack" id="garmentRack">
+            <div class="hanger-item active-garment" style="background: linear-gradient(180deg, #C7A983, #9E825E); color: #161616;" onclick="selectLook(0)">Blazer</div>
+            <div class="hanger-item" style="background: linear-gradient(180deg, #F3EFE6, #D8D2C5); color: #161616;" onclick="selectLook(1)">Silk Shirt</div>
+            <div class="hanger-item" style="background: linear-gradient(180deg, #2D3138, #191B1F); color: #E5E7EB;" onclick="selectLook(2)">Overcoat</div>
+            <div class="hanger-item" style="background: linear-gradient(180deg, #6E655B, #4A433C); color: #F9FAFB;" onclick="selectLook(0)">Knit</div>
+          </div>
+        </div>
+
+        <div class="cabinet-island">
+          <div>
+            <span class="sensor-dot"></span>
+            <strong style="color: #F7F5F0;">Smart Island &amp; Sensors</strong>
+            <div style="font-size: 0.68rem; color: #B8B3A8; margin-top: 2px;">48 items tracked • 100% organized</div>
+          </div>
+          <span style="color: var(--gold); font-weight: 700;">ACTIVE</span>
+        </div>
+      </div>
+
+      <!-- Smart Mirror -->
+      <div class="smart-mirror">
+        <div class="mirror-header">
+          <div class="mirror-greeting">good morning</div>
+          <div class="mirror-sub">Mason</div>
+          <div class="mirror-weather">⛅ 68°F • Partly Sunny</div>
+        </div>
+
+        <div class="mirror-outfit-card">
+          <div class="mirror-outfit-title" id="mirrorOutfitTitle">Executive Tailored Look</div>
+          <div class="mirror-outfit-desc" id="mirrorOutfitDesc">Camel Wool Blazer + Crisp White Tee + Charcoal Trousers</div>
+
+          <div class="mirror-thumbs">
+            <button class="mirror-thumb-btn active" onclick="selectLook(0)">Work</button>
+            <button class="mirror-thumb-btn" onclick="selectLook(1)">Casual</button>
+            <button class="mirror-thumb-btn" onclick="selectLook(2)">Evening</button>
+          </div>
+        </div>
+
+        <div style="text-align: center; font-size: 0.66rem; color: #9CA3AF; letter-spacing: 0.08em;">
+          AI MIRROR SYNCED WITH CALENDAR
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features & Mobile App Section -->
+  <section class="features-section" id="features">
+    <div class="features-container">
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon-circle">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 6a2 2 0 1 0-2-2c0 1.5 2 2 2 3.5V9l-8.5 5.2A1.5 1.5 0 0 0 4.3 17h15.4a1.5 1.5 0 0 0 .8-2.8L12 9"/>
+            </svg>
+          </div>
+          <h3>AI-Powered<br>Outfit Suggestions</h3>
+          <p>Get personalized looks based on your style, weather, and calendar.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon-circle">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.5 1.1 1.3 1.3 2.1h5c.2-.8.7-1.6 1.3-2.1A6 6 0 0 0 12 3Z"/>
+            </svg>
+          </div>
+          <h3>Automatic<br>Organization</h3>
+          <p>Sensors and smart shelves keep your clothes, shoes, and accessories in perfect order.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon-circle">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+              <circle cx="12" cy="18" r="1"/>
+            </svg>
+          </div>
+          <h3>Smart Inventory<br>Tracking</h3>
+          <p>Know what you have, what you wear, and what you need — all in one app.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon-circle">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 2 4 5v6.5c0 5.1 3.4 9.8 8 11 4.6-1.2 8-5.9 8-11V5l-8-3Z"/>
+              <rect x="9.5" y="10.5" width="5" height="4.5" rx="1"/>
+              <path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5"/>
+            </svg>
+          </div>
+          <h3>Secure &amp; Private</h3>
+          <p>Your data, your style. Built with top-tier security and privacy features.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Mobile App Preview -->
+      <div class="phone-wrapper" id="app-preview">
+        <div class="iphone-frame">
+          <div class="iphone-screen">
+            <div class="iphone-notch"></div>
+            <div class="app-topbar">
+              <span>‹</span>
+              <span>My Closet</span>
+              <span>⚙</span>
+            </div>
+
+            <div class="app-tabs" id="appTabs">
+              <button class="app-tab active" onclick="filterApp('All', this)">All</button>
+              <button class="app-tab" onclick="filterApp('Tops', this)">Tops</button>
+              <button class="app-tab" onclick="filterApp('Bottoms', this)">Bottoms</button>
+              <button class="app-tab" onclick="filterApp('Shoes', this)">Shoes</button>
+              <button class="app-tab" onclick="filterApp('Accessories', this)">Accessories</button>
+            </div>
+
+            <div class="app-grid" id="appGrid"></div>
+
+            <div class="app-sync-bar">
+              <span id="syncStatus">Selected: Camel Blazer</span>
+              <button class="app-sync-btn" onclick="syncToMirror()">Send to Mirror</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="pillars">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-tagline-line"></div>
+          <h2 class="footer-headline">
+            More Than a Closet.
+            <span>It’s a Smarter You.</span>
+          </h2>
+        </div>
+
+        <button class="btn-gold" style="padding: 1rem 2.3rem; font-size: 0.9rem;" onclick="openModal()">
+          Upgrade Your Space
+        </button>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="pillars">
+          <div class="pillar-item">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4B584" stroke-width="1.6">
+              <path d="M12 6a2 2 0 1 0-2-2c0 1.5 2 2 2 3.5V9l-8.5 5.2A1.5 1.5 0 0 0 4.3 17h15.4a1.5 1.5 0 0 0 .8-2.8L12 9"/>
+            </svg>
+            <span>Sleek Design</span>
+          </div>
+
+          <div class="pillar-item">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4B584" stroke-width="1.6">
+              <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
+            </svg>
+            <span>Smart Home Ready</span>
+          </div>
+
+          <div class="pillar-item">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4B584" stroke-width="1.6">
+              <path d="M19 5c-7 0-12 3.5-13 11 4.5 1 11-1 13-11Z"/>
+              <path d="M5 19c2.5-3.5 6-6 10-7.5"/>
+            </svg>
+            <span>Sustainable Living</span>
+          </div>
+        </div>
+
+        <div class="footer-brand-note">
+          <strong>SMART CLOSET</strong>
+          <span>TECHNOLOGY MEETS STYLE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Consultation Modal -->
+  <div class="modal-backdrop" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+      <h2 id="modalTitle">Upgrade Your Space</h2>
+      <p>Schedule a custom CLOZET architectural and smart-wardrobe consultation.</p>
+      <form onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" placeholder="Mason Davis" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="mason@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="spaceType">Wardrobe Configuration</label>
+          <select id="spaceType">
+            <option>Walk-In Smart Closet Suite</option>
+            <option>Reach-In Modular Smart Wardrobe</option>
+            <option>Full Penthouse Dressing Room</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-gold" style="width: 100%; margin-top: 0.5rem;">Request Design Consultation</button>
+      </form>
+      <div id="formSuccess" style="display: none; margin-top: 1rem; color: var(--gold); font-size: 0.88rem; text-align: center;">
+        ✓ Thank you. A CLOZET specialist will contact you within 24 hours.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const looks = [
+      {
+        title: "Executive Tailored Look",
+        desc: "Camel Wool Blazer + Crisp White Tee + Charcoal Trousers"
+      },
+      {
+        title: "Smart Weekend Casual",
+        desc: "Ivory Overshirt + Relaxed Indigo Denim + White Leather Sneakers"
+      },
+      {
+        title: "Evening Monochrome",
+        desc: "Black Structured Overcoat + Merino Turtleneck + Chelsea Boots"
+      }
+    ];
+
+    function selectLook(index) {
+      document.getElementById('mirrorOutfitTitle').textContent = looks[index].title;
+      document.getElementById('mirrorOutfitDesc').textContent = looks[index].desc;
+
+      document.querySelectorAll('.mirror-thumb-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+
+      document.querySelectorAll('.hanger-item').forEach((item, i) => {
+        item.classList.toggle('active-garment', i === index);
+      });
+    }
+
+    const wardrobeItems = [
+      { name: "Camel Blazer", category: "Tops", meta: "Shelf A1 • Worn 6x", icon: "🧥", bg: "#EFE6D8" },
+      { name: "Ivory Overshirt", category: "Tops", meta: "Shelf A2 • Worn 9x", icon: "👔", bg: "#F4F3EF" },
+      { name: "Tailored Denim", category: "Bottoms", meta: "Drawer B1 • Worn 12x", icon: "👖", bg: "#E3EAF2" },
+      { name: "White Sneakers", category: "Shoes", meta: "Rack C1 • Ready", icon: "👟", bg: "#F2F2F2" },
+      { name: "Leather Tote", category: "Accessories", meta: "Vault D1 • Ready", icon: "👜", bg: "#EAE6DF" },
+      { name: "Charcoal Slacks", category: "Bottoms", meta: "Drawer B2 • Worn 5x", icon: "🩳", bg: "#E5E5E7" }
+    ];
+
+    let selectedGarment = "Camel Blazer";
+
+    function renderAppItems(filter = "All") {
+      const grid = document.getElementById('appGrid');
+      const filtered = filter === "All"
+        ? wardrobeItems
+        : wardrobeItems.filter(item => item.category === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="app-item-card" onclick="pickGarment('${item.name}')">
+          <div class="app-item-swatch" style="background: ${item.bg};">${item.icon}</div>
+          <div class="app-item-name">${item.name}</div>
+          <div class="app-item-meta">${item.meta}</div>
+        </div>
+      `).join('');
+    }
+
+    function filterApp(category, btn) {
+      document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderAppItems(category);
+    }
+
+    function pickGarment(name) {
+      selectedGarment = name;
+      document.getElementById('syncStatus').textContent = `Selected: ${name}`;
+    }
+
+    function syncToMirror() {
+      document.getElementById('mirrorOutfitTitle').textContent = `Custom Look: ${selectedGarment}`;
+      document.getElementById('mirrorOutfitDesc').textContent = `Styled around your ${selectedGarment} • Ready on Smart Mirror`;
+      document.getElementById('syncStatus').textContent = `✓ Synced ${selectedGarment}`;
+    }
+
+    function openModal() {
+      document.getElementById('consultModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('consultModal').classList.remove('open');
+      document.getElementById('formSuccess').style.display = 'none';
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+
+    renderAppItems();
+  </script>
+</body>
+</html>
